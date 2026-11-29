@@ -1,7 +1,32 @@
 # Camera / video config. Paths are relative to the project root.
+# Coordinates are pixels in the original frame (960x540). Pick them with:
+#   python scripts/pick_tripwire.py --camera MVI_20011
 camera_id: MVI_20011
 name: "UA-DETRAC MVI_20011"
 source: DETRAC-Images/DETRAC-Images/MVI_20011.mp4
-# fps: 25        # only needed when the source is a frame folder or a stream without fps info
+# fps: 25                      # only needed for frame folders / streams without fps info
+# start_time: "2026-11-29T08:00:00+07:00"   # real time of video t=0 (default: run start)
 
-# Stage 3+ will add: roi, tripwires, lanes (legal direction), aggregation interval.
+# Only the two roads; excludes the parked cars on the left service road and the far,
+# low-resolution top of the image.
+roi:
+  - [280, 540]
+  - [445, 190]
+  - [505, 40]
+  - [640, 30]
+  - [960, 85]
+  - [960, 540]
+
+# Arrow p1 -> p2; "to_right" = crossing to the right-hand side of the arrow on screen.
+tripwires:
+  - id: main_road            # centre carriageway, all traffic moves toward the camera
+    points: [[400, 300], [800, 300]]
+    to_right: toward_camera  # line drawn left->right, so "right side" = below = toward camera
+    to_left: away_from_camera
+  - id: side_road            # carriageway behind the fence, traffic moves away (up-left)
+    points: [[780, 250], [950, 110]]
+    to_right: toward_camera
+    to_left: away_from_camera
+
+counting:
+  interval_s: 10             # UA-DETRAC clips are only 15-100 s long; 10 s buckets give a usable chart

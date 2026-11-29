@@ -25,6 +25,13 @@ tracker:                        # ByteTrack (Ultralytics implementation)
   match_thresh: 0.8             # IoU-cost threshold for matching
   fuse_score: true
 
+counting:
+  interval_s: 60                # aggregate counts per minute
+  anchor: bottom_center         # point of the box tested against tripwires/ROI (road contact point)
+
+storage:
+  db: outputs/db/smarttraffic.db
+
 output:
   dir: outputs
   save_video: true

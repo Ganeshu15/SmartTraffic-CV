@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
+from datetime import datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 import yaml
 from pydantic import BaseModel, Field
@@ -39,6 +40,28 @@ class OutputConfig(BaseModel):
     trace_length: int = 30
 
 
+class TripwireConfig(BaseModel):
+    """Directed segment points[0] -> points[1] (pixels).
+
+    ``to_right``: name of the direction for vehicles crossing to the right-hand side of the
+    arrow as seen on screen (for a line drawn left-to-right: moving DOWN the image).
+    """
+
+    id: str
+    points: tuple[tuple[float, float], tuple[float, float]]
+    to_right: str = "dir_a"
+    to_left: str = "dir_b"
+
+
+class CountingConfig(BaseModel):
+    interval_s: int = 60                                   # aggregation bucket length
+    anchor: Literal["bottom_center", "center"] = "bottom_center"
+
+
+class StorageConfig(BaseModel):
+    db: str = "outputs/db/smarttraffic.db"
+
+
 class AppConfig(BaseModel):
     """Full, merged configuration for one camera run."""
 
@@ -46,9 +69,16 @@ class AppConfig(BaseModel):
     name: str = ""
     source: str
     fps: float | None = None
+    # Real time of video t=0 (for historical data). None -> time the run starts.
+    start_time: datetime | None = None
     device: str = "auto"
+    # Detections whose anchor point is outside this polygon are dropped before tracking.
+    roi: list[tuple[float, float]] | None = None
+    tripwires: list[TripwireConfig] = Field(default_factory=list)
     model: ModelConfig = Field(default_factory=ModelConfig)
     tracker: TrackerConfig = Field(default_factory=TrackerConfig)
+    counting: CountingConfig = Field(default_factory=CountingConfig)
+    storage: StorageConfig = Field(default_factory=StorageConfig)
     output: OutputConfig = Field(default_factory=OutputConfig)
 
     def resolve(self, path: str) -> Path:

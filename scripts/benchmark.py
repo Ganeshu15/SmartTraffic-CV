@@ -41,7 +41,7 @@ def main() -> None:
             if args.no_video:
                 overrides["output"] = {"save_video": False}
             cfg = load_config(args.camera, overrides=overrides)
-            d = run(cfg, max_frames=args.max_frames, show_progress=False).to_dict()
+            d = run(cfg, max_frames=args.max_frames, show_progress=False, use_db=False).to_dict()
             row = {
                 "model": f"yolo11{m}", "imgsz": sz, "device": d["device"], "frames": d["frames"],
                 "unique_tracks": d["unique_tracks"],
