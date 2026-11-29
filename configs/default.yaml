@@ -1,0 +1,31 @@
+# Global defaults. Any key can be overridden per camera in configs/cameras/<id>.yaml
+# (camera files are deep-merged on top of this file).
+
+device: auto            # auto | mps | cuda | cpu   (auto = MPS -> CUDA -> CPU)
+
+model:
+  weights: weights/yolo11s.pt   # yolo11{n,s,m,l,x}.pt; downloaded into weights/ if missing
+  imgsz: 960                    # inference size; 960 = native width of UA-DETRAC frames
+  # Detector keeps LOW-confidence boxes on purpose: ByteTrack's 2nd association
+  # stage uses boxes between tracker.track_low_thresh and track_high_thresh.
+  conf: 0.1
+  iou: 0.7                      # NMS IoU threshold
+  agnostic_nms: true            # one box per vehicle even if YOLO says both "car" and "truck"
+  classes:                      # COCO class id -> system class name
+    2: car
+    3: motorcycle
+    5: bus
+    7: truck
+
+tracker:                        # ByteTrack (Ultralytics implementation)
+  track_high_thresh: 0.25       # 1st-stage association threshold
+  track_low_thresh: 0.1         # 2nd-stage (low-score) association threshold
+  new_track_thresh: 0.25        # min score to start a new track
+  track_buffer: 30              # frames a lost track is kept (30 = 1.2 s @ 25 fps)
+  match_thresh: 0.8             # IoU-cost threshold for matching
+  fuse_score: true
+
+output:
+  dir: outputs
+  save_video: true
+  trace_length: 30              # frames of trajectory drawn behind each vehicle

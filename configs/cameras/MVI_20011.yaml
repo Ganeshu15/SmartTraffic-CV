@@ -1,0 +1,7 @@
+# Camera / video config. Paths are relative to the project root.
+camera_id: MVI_20011
+name: "UA-DETRAC MVI_20011"
+source: DETRAC-Images/DETRAC-Images/MVI_20011.mp4
+# fps: 25        # only needed when the source is a frame folder or a stream without fps info
+
+# Stage 3+ will add: roi, tripwires, lanes (legal direction), aggregation interval.
