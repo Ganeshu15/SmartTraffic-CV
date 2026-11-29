@@ -1,0 +1,22 @@
+# Core CV / DL
+ultralytics>=8.3.0        # YOLO11 (pulls torch + torchvision with MPS support on Apple Silicon)
+supervision>=0.25.0       # ByteTrack, Detections, annotators
+opencv-python>=4.9
+numpy>=1.26,<3
+
+# Config & data
+pyyaml>=6.0
+pydantic>=2.6
+pandas>=2.1
+
+# Dashboard
+streamlit>=1.38
+plotly>=5.20
+
+# Evaluation
+motmetrics>=1.4
+matplotlib>=3.8
+
+# Utilities / dev
+tqdm>=4.66
+pytest>=8.0

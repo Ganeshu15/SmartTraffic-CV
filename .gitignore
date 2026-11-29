@@ -1,0 +1,38 @@
+# --- Dataset & raw media (large, not versioned) ---
+DETRAC-Images/
+DETRAC-Annotations/
+datasets/
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.zip
+
+# --- Generated outputs ---
+outputs/*
+!outputs/.gitkeep
+
+# --- Model weights ---
+weights/*
+!weights/.gitkeep
+*.pt
+*.onnx
+*.mlpackage/
+runs/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+build/
+dist/
+
+# --- OS / editor ---
+.DS_Store
+.vscode/
+.idea/
+
+# --- Local notes ---
+PROMPT_SmartTrafficCV.md
